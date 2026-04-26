@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para mi amor</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: pink;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      height: 100vh;
+    }
+    .collage-container {
+      position: relative;
+      width: 2000px;
+      height: 1600px;
+      background: url("collage.png") no-repeat center center;
+      background-size: cover;
+      margin-top: 55%;       /* baja el collage más allá de la mitad */
+      transform: scale(0.9); /* un poco más chico para que se vea la forma */
+      transform-origin: top center;
+    }
+    .btn {
+      position: absolute;
+      top: -10px; /* rozando la parte superior del collage */
+      padding: 14px 28px;
+      font-size: 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background-color: #d60000; /* rojo intenso */
+      color: white;
+      font-weight: bold;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+      transition: transform 0.2s ease;
+      z-index: 10;
+    }
+    .btn:hover {
+      transform: scale(1.1);
+    }
+    .btn-left {
+      left: 20px;
+    }
+    .btn-right {
+      right: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="collage-container">
+    <!-- Botón izquierda -->
+    <button class="btn btn-left" onclick="document.getElementById('song').play()">
+      para luego
+    </button>
+    <!-- Botón derecha -->
+    <button class="btn btn-right" onclick="document.getElementById('loveAudio').play()">
+      presiona aqui mi amor
+    </button>
+
+    <!-- Audio de amor -->
+    <audio id="loveAudio" src="audio_amor.mp3"></audio>
+    <!-- Canción -->
+    <audio id="song" src="cancion.mp3"></audio>
+  </div>
+</body>
+</html>
+
